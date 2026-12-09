@@ -229,17 +229,55 @@
   .result-title-tag .ico-inline{ width:13px; height:13px; margin-right:0; }
   .result-desc{ font-size:13.5px; line-height:1.8; color:var(--choco-deep); margin-top:14px; text-align:left; padding: 0 4px;}
 
-  .dims{ margin-top:18px; display:flex; flex-direction:column; gap:14px; }
-  .dim-row{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 14px; }
-  .dim-labels{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--choco-deep); margin-bottom:6px; }
-  .dim-bar{ height:10px; border-radius:999px; background: var(--cream-dark); position:relative; overflow:hidden; }
-  .dim-fill{ position:absolute; top:0; height:100%; background: linear-gradient(90deg, var(--choco-mid), var(--goose)); border-radius:999px; }
+  /* ---------- 四维占比 ---------- */
+  .dims{ margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+  .dim-row{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 14px 12px; }
+  .dim-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; }
+  .dim-pair{ display:flex; align-items:baseline; gap:5px; font-size:12px; font-weight:700; color:#B29A78; }
+  .dim-pair .win{ font-size:15px; color:var(--choco-deep); }
+  .dim-pair .win em{ font-style:normal; color:var(--orange-deep); margin-left:3px; }
+  .dim-pair .sep{ font-size:10px; color:#DCCBAE; font-weight:400; padding:0 1px; }
+  .dim-pair .lose{ font-size:11.5px; }
+  .dim-pair .lose em{ font-style:normal; margin-left:2px; }
+  .dim-bar{ height:14px; border-radius:999px; background: var(--cream-dark); position:relative; }
+  .dim-track{ position:absolute; inset:0; border-radius:999px; overflow:hidden; }
+  .dim-fill{ position:absolute; top:0; height:100%; background: linear-gradient(90deg, var(--choco-mid), var(--goose)); }
   .dim-fill.right{ right:0; left:auto; background: linear-gradient(270deg, var(--choco-mid), var(--goose)); }
-  .dim-pct{ display:flex; justify-content:space-between; font-size:11px; color:#B29A78; margin-top:4px; }
+  .dim-mark{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:#C9B492; transform:translateX(-50%); z-index:3; }
+  .dim-mark::after{
+    content:""; position:absolute; left:50%; top:50%; width:5px; height:5px; margin:-2.5px 0 0 -2.5px;
+    border-radius:50%; background:#C9B492;
+  }
+  .dim-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; }
+  .dim-strength{ font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .dim-strength.s3{ background:#FBE0CC; color:#B4521A; border:1px solid #F3C3A0; }
+  .dim-strength.s2{ background:#FCEBC0; color:#8A6415; border:1px solid #EFD595; }
+  .dim-strength.s1{ background:#F3EADA; color:#7A6238; border:1px solid #DCC9A6; }
+  .dim-strength.s0{ background:#EFE6D5; color:#6E5732; border:1px solid #D6C2A0; }
+  .dim-count{ font-size:11px; color:#B29A78; letter-spacing:0.2px; }
+  .dims-note{ font-size:11px; color:#B29A78; line-height:1.75; margin:9px 4px 0; text-align:left; }
 
   .section-title{ font-size:14px; font-weight:700; color:var(--choco-deep); margin: 20px 0 10px; display:flex; align-items:center; gap:6px;}
   .traits-grid{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;}
   .trait-chip{ background:var(--goose-soft); border:1px solid var(--goose-light); color:var(--choco); font-size:12px; padding:6px 12px; border-radius:999px;}
+
+  /* ---------- 人格画像 ---------- */
+  .profile{ display:flex; flex-direction:column; gap:10px; }
+  .prof-block{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 14px; }
+  .prof-block .ph{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--choco-deep); margin-bottom:7px; }
+  .prof-block .ph .dot{ width:7px; height:7px; border-radius:50%; background:var(--orange); flex:0 0 auto; }
+  .prof-block p{ font-size:13px; line-height:1.85; color:#5A4430; }
+  .prof-block ul{ list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .prof-block li{ position:relative; padding-left:15px; font-size:13px; line-height:1.75; color:#5A4430; }
+  .prof-block li::before{
+    content:""; position:absolute; left:2px; top:0.62em;
+    width:6px; height:6px; border-radius:50%; background:var(--goose);
+  }
+  .prof-block.soft{ background:var(--goose-soft); border-color:var(--goose-light); }
+  .prof-block.soft li::before{ background:var(--orange); }
+  .match-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .match-chip{ display:inline-flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:11.5px; font-weight:700; color:var(--choco); }
+  .match-chip span.t{ font-weight:800; color:var(--orange-deep); }
 
   .wardrobe{ margin-top:22px; }
   .wardrobe-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:clamp(7px, 2vw, 12px); margin-top:10px;}
@@ -326,9 +364,13 @@
     </div>
 
     <div class="dims" id="dims"></div>
+    <p class="dims-note" id="dims-note"></p>
 
     <div class="section-title"><span class="icon-orange ico-inline" data-orange="1"></span>性格关键词</div>
     <div class="traits-grid" id="traits"></div>
+
+    <div class="section-title"><span class="icon-orange ico-inline" data-orange="1"></span>人格画像</div>
+    <div class="profile" id="profile"></div>
 
     <div class="wardrobe">
       <div class="section-title"><span class="icon-orange ico-inline" data-orange="1"></span>辣橙兔衣橱 · 16 种人格形象</div>
@@ -514,6 +556,89 @@ const TYPES = {
   ENTJ:{nick:"指挥官兔", flavor:"目标必达勋章", outfit:"#3E2817", ear:"#6B4226", accessory:"crown",
     desc:"目标感极强，擅长统筹规划和推动执行，天生适合带领团队朝一个方向前进。",
     traits:["果断","有远见","自信","高效"]}
+};
+
+const PROFILES = {
+  ISTJ:{
+    overview:"典型的「说了就做、做了就做完」。习惯用事实和既定流程推进事情，对承诺的分量看得很重，情绪表达不多，但靠谱程度在同类里属于第一梯队。",
+    strengths:["接收任务后会自行拆解成步骤，很少需要被追进度","对细节和规则的记忆持久，做过的事不容易返工","承压时不慌，越是混乱越倾向于先理清顺序"],
+    cautions:["计划被打断时容易烦躁，临时改方案需要更多说服成本","更相信验证过的做法，对没试过的新方法本能保守","不太主动表达情绪，身边人可能低估你的在意"],
+    matches:[["ESFJ","互补"],["ENFP","互补"],["ISFP","同频"]]},
+  ISFJ:{
+    overview:"安静地把事情做好，也安静地把别人照顾好。记得住同事的忌口、朋友的纪念日，付出时不声张，但心里对「被看见」是有期待的。",
+    strengths:["对他人需求的敏感度高，常在人开口前就准备好","执行稳定，能在长期重复的工作里保持质量不滑落","关系维护很有耐心，是团队里不易察觉的黏合剂"],
+    cautions:["不擅长拒绝，容易接下一堆超出负荷的事","把不满攒着，等到临界点才表达，容易被误解为突然翻脸","对自己的照顾常排在最后，长期容易疲惫"],
+    matches:[["ESTP","互补"],["ENTP","互补"],["ESFP","同频"]]},
+  INFJ:{
+    overview:"外在温和，内里有一套相当坚定的价值判断。习惯观察人，能听出话里没说完的部分，对「这件事有没有意义」的敏感度明显高于平均值。",
+    strengths:["能从零散的言行里推出对方真实的状态和动机","一旦认定值得，能长期投入而不需要即时回报","表达有分寸，提意见时通常照顾到了对方的接受度"],
+    cautions:["对理想状态要求高，现实一旦不符容易内耗","洞察太多但不都说出来，积累久了会感到孤独","不太愿意麻烦别人，独处时间不足时消耗很快"],
+    matches:[["ENFP","互补"],["ENTP","互补"],["INFP","同频"]]},
+  INTJ:{
+    overview:"习惯先看清全局再动手，脑子里常年挂着一张三五年的路线图。对效率低下的容忍度很低，说话直，但通常直在问题上而不是人身上。",
+    strengths:["能把复杂问题拆成可执行的结构，判断周期长但准","独立作业能力强，不需要频繁确认方向","对目标专注，不易被短期诱惑带偏"],
+    cautions:["标准偏高，容易低估别人的执行难度","沟通时省掉铺垫，容易被认为冷淡或强势","不擅长处理无逻辑的情绪诉求，容易直接进入解决方案"],
+    matches:[["ENFP","互补"],["ESFP","互补"],["ENTP","同频"]]},
+  ISTP:{
+    overview:"话不多，动手很快。遇到问题第一反应是拆开看看，而不是先开会讨论。对工具、机制、怎么运作的细节有天然的兴奋点。",
+    strengths:["现场应变能力强，突发状况下反而更冷静","学新工具上手快，靠试错就能摸清规律","不轻易下判断，先看事实再说话"],
+    cautions:["长期规划的动力偏弱，容易停在「先解决眼前」","不爱解释过程，别人可能跟不上你的思路","被规则反复约束时容易消极应付"],
+    matches:[["ESFJ","互补"],["ENFJ","互补"],["ESTP","同频"]]},
+  ISFP:{
+    overview:"温和、低攻击性，对美感和氛围有自己的标准，只是不常宣之于口。不喜欢被推着走，节奏一旦被安排满，状态会明显下降。",
+    strengths:["对细节的感知细腻，做出的东西往往有质感","相处时不评判，别人愿意在你面前放松","认同的事会默默做好，不需要外部监督"],
+    cautions:["回避冲突，遇到分歧倾向先退让，事后自己消化","长期目标容易让位于当下感受","不太主动争取，成果有时被归到别人名下"],
+    matches:[["ESTJ","互补"],["ENTJ","互补"],["ISTP","同频"]]},
+  INFP:{
+    overview:"内心世界比外在表现丰富得多。价值感是自己长出来的，不太随环境摇摆，对真诚的要求很高，敷衍的关系会让你很快退场。",
+    strengths:["共情具体，能准确说出对方没说清的感受","文字和创意表达上有天然的敏感度","对认定的原则坚持得住，不容易被妥协掉"],
+    cautions:["想得多做得少，完美主义常常卡在启动那一步","对批评敏感，容易把针对事的反馈听成针对人","情绪起伏影响效率，状态好坏差距明显"],
+    matches:[["ENFJ","互补"],["ENTJ","互补"],["INFJ","同频"]]},
+  INTP:{
+    overview:"对「为什么」的兴趣远大于「怎么办」。喜欢把概念掰开揉碎，享受逻辑自洽的那一刻，对流程化的重复劳动耐心有限。",
+    strengths:["分析力强，能发现别人忽略的前提漏洞","思考不设边界，容易产生跨领域的连接","不受权威左右，只服逻辑"],
+    cautions:["想清楚就停，落地推进的动力不足","表达省略推理过程，结论抛出来时显得突兀","对时间节点不敏感，容易拖到最后一刻"],
+    matches:[["ESFJ","互补"],["ENFJ","互补"],["INTJ","同频"]]},
+  ESTP:{
+    overview:"行动先于思考，但往往真的能接住。对现场的感知敏锐，谈判、救场、临时拉资源这类事做起来很顺手，闲下来反而难受。",
+    strengths:["反应快，信息不全时也敢下判断","现场感染力强，容易把气氛带起来","对实际收益敏感，不做无用功"],
+    cautions:["长线耐心不足，容易在收尾阶段失去兴趣","风险偏好偏高，需要有人帮忙踩刹车","对抽象讨论没耐心，可能错过关键前提"],
+    matches:[["ISFJ","互补"],["INFJ","互补"],["ESFP","同频"]]},
+  ESFP:{
+    overview:"在场感很强的人，走进房间气氛会变。对当下的体验敏感，喜欢具体、鲜活、马上能看到反馈的事，不喜欢被抽象规划绑住。",
+    strengths:["情绪带动能力强，团队低气压时最有用","对人和氛围的变化反应快，临场调整自然","执行有热情，起步阶段推动力足"],
+    cautions:["长期计划的执行力偏弱，容易三分钟热度","对负面反馈消化慢，倾向回避而非面对","细节和收尾容易漏，需要有人补位"],
+    matches:[["ISTJ","互补"],["INTJ","互补"],["ESTP","同频"]]},
+  ENFP:{
+    overview:"点子多、热情足，很容易和人建立连接。对新可能性天然兴奋，一个话题能延伸出五条路，真正的挑战在于选哪一条走完。",
+    strengths:["能快速看到人和事的潜力，擅长鼓舞别人","跨领域联想丰富，常带来意料之外的解法","破冰能力强，陌生场合也能自在地建立关系"],
+    cautions:["兴趣转移快，同时开很多头，收尾的少","对被限制和重复的事耐受度低","情绪和动力波动大，低潮期效率掉得明显"],
+    matches:[["INTJ","互补"],["INFJ","互补"],["INFP","同频"]]},
+  ENTP:{
+    overview:"天生想看看规则能不能改一改。思维跳跃，喜欢在辩论里把假设翻出来检查，对「一直都这样」这种理由接受度很低。",
+    strengths:["快速找到方案里的漏洞和替代路径","表达有张力，能把复杂观点讲得让人想听","不怕试错，失败了转身就换一条"],
+    cautions:["挑战现状的冲动过强时，容易被当成难合作","点子多但落地少，需要搭子帮忙收口","对话里较真逻辑，有时忽略了对方的情绪"],
+    matches:[["ISFJ","互补"],["INFJ","互补"],["INTJ","同频"]]},
+  ESTJ:{
+    overview:"目标清楚，推进有力。习惯把模糊的事变成有负责人、有时间点、有交付物的清单，对拖延和含糊的容忍度很低。",
+    strengths:["组织与推进能力强，事情在你手上不容易卡住","标准明确，团队知道什么算做好","压力下依然按流程走，不慌不乱"],
+    cautions:["节奏偏快，容易给身边人造成压迫感","对不同的做事方式包容度有限","情绪表达直接，偶尔显得不留余地"],
+    matches:[["ISFP","互补"],["INFP","互补"],["ISTJ","同频"]]},
+  ESFJ:{
+    overview:"团队里的温度来源。在意关系是否顺畅，擅长记住每个人的状态并适时补位，对「大家是不是都还好」这件事格外上心。",
+    strengths:["察觉氛围变化快，能及时化解尴尬","组织协调细致，活动类的事情交给你很稳","表达善意直接，别人容易感到被照顾"],
+    cautions:["过度在意评价，容易为了和气牺牲自己的立场","对批评比较敏感，反馈需要包装","承担太多情绪劳动，容易累但不吭声"],
+    matches:[["ISTP","互补"],["INTP","互补"],["ISFJ","同频"]]},
+  ENFJ:{
+    overview:"天然的组织者和鼓励者。能看见每个人身上的可能性，并愿意花力气把它推出来，对人成长这件事有真实的兴趣。",
+    strengths:["感染力强，能把一群人拉到同一个方向上","善于表达认可，让人愿意跟着做","对关系的长期经营有耐心"],
+    cautions:["容易过度投入他人的事，忽略自己的边界","对不被需要这件事敏感，容易失落","为了照顾所有人，决策时可能反复摇摆"],
+    matches:[["INFP","互补"],["ISFP","互补"],["INFJ","同频"]]},
+  ENTJ:{
+    overview:"目标一旦确定，剩下的只是路径问题。擅长统筹资源和推动执行，对低效和模糊的耐心有限，也愿意为结果承担压力。",
+    strengths:["长线布局与资源调度能力强","决策果断，信息不足时也能负责任地推进","对高标准有承受力，能带动团队往上走"],
+    cautions:["推进太快，容易忽略团队的情绪节奏","对能力的要求直接，反馈可能显得锋利","不太容许自己示弱，压力容易内部积压"],
+    matches:[["INFP","互补"],["ISFP","互补"],["INTJ","同频"]]}
 };
 
 const ORDER = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
@@ -872,22 +997,62 @@ function renderResult(result){
     });
   }
 
+  /* 维度占比：两侧百分比常显，胜出方加粗放大；50% 处画中线作为参照 */
   el("dims").innerHTML = result.dims.map(d=>{
     const leftPct = Math.round((d.leftVal / d.total) * 100);
     const rightPct = 100 - leftPct;
     const leftWin = d.leftVal > d.rightVal;  /* 平局时右侧(官方规则优先项)高亮 */
-    /* 条形容器宽度按两侧占比分割，左侧维度从左边、右侧维度从右边各自生长 */
+    const gap = Math.abs(leftPct - rightPct);
+    const s = gap >= 20 ? {k:"s3", t:"差距明显"}
+            : gap >= 10 ? {k:"s2", t:"偏向清楚"}
+            : gap >= 1  ? {k:"s1", t:"略微偏向"}
+            :             {k:"s0", t:"几乎五五开"};
+    const leftHtml = leftWin
+      ? `<span class="win">${d.left} <em>${leftPct}%</em></span><span class="sep">/</span><span class="lose">${d.right} ${rightPct}%</span>`
+      : `<span class="lose">${d.left} ${leftPct}%</span><span class="sep">/</span><span class="win">${d.right} <em>${rightPct}%</em></span>`;
     return `
     <div class="dim-row">
-      <div class="dim-labels">
-        <span style="color:${leftWin?'var(--choco-deep)':'#B29A78'};font-size:${leftWin?'14px':'13px'}">${d.left} ${leftPct}%</span>
-        <span style="color:${!leftWin?'var(--choco-deep)':'#B29A78'};font-size:${!leftWin?'14px':'13px'}">${rightPct}% ${d.right}</span>
-      </div>
+      <div class="dim-head"><div class="dim-pair">${leftHtml}</div></div>
       <div class="dim-bar">
-        <div class="${leftWin?'dim-fill':'dim-fill right'}" style="width:${leftWin?leftPct:rightPct}%"></div>
+        <div class="dim-track">
+          <div class="${leftWin?'dim-fill':'dim-fill right'}" style="width:${leftWin?leftPct:rightPct}%"></div>
+        </div>
+        <div class="dim-mark"></div>
+      </div>
+      <div class="dim-foot">
+        <span class="dim-strength ${s.k}">${s.t}</span>
+        <span class="dim-count">${leftWin ? `${d.leftVal} : ${d.rightVal}` : `${d.rightVal} : ${d.leftVal}`} 题</span>
       </div>
     </div>`;
   }).join("");
+
+  /* 维度口径说明：百分比为本维度内该倾向的题目占比，50% 处为中线 */
+  el("dims-note").textContent =
+    "四个维度独立计分，百分比为该倾向在本维度题目中的占比，条形中线代表 50%。" +
+    "两侧打平时按荣格量表规则取 I / N / F / P。占比高低只表示偏好强弱，与能力强弱无关。";
+
+  /* 人格画像 */
+  const prof = PROFILES[result.code];
+  if(prof){
+    el("profile").innerHTML = `
+      <div class="prof-block">
+        <div class="ph"><span class="dot"></span>整体印象</div>
+        <p>${prof.overview}</p>
+      </div>
+      <div class="prof-block">
+        <div class="ph"><span class="dot"></span>比较突出的优势</div>
+        <ul>${prof.strengths.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="prof-block soft">
+        <div class="ph"><span class="dot"></span>容易卡住的地方</div>
+        <ul>${prof.cautions.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="prof-block">
+        <div class="ph"><span class="dot"></span>相处起来比较顺的类型</div>
+        <p>把节奏补全的角度看，这几型往往能和 ${result.code} 形成互补或同频。</p>
+        <div class="match-row">${prof.matches.map(m=>`<span class="match-chip"><span class="t">${m[0]}</span>${TYPES[m[0]]?TYPES[m[0]].nick.replace("兔",""):""} · ${m[1]}</span>`).join("")}</div>
+      </div>`;
+  }
 
   el("traits").innerHTML = info.traits.map(t=>`<span class="trait-chip">${t}</span>`).join("");
 
