@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FDE9B0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='46' cy='62' r='28' fill='%23FFFDF8' stroke='%233E2817' stroke-width='5'/%3E%3Cpath d='M34 46 C28 22 32 10 40 10 C47 10 47 26 43 48 Z' fill='%23F7C948' stroke='%233E2817' stroke-width='5'/%3E%3Cpath d='M60 46 C66 22 62 10 54 10 C47 10 47 26 51 48 Z' fill='%23F7C948' stroke='%233E2817' stroke-width='5'/%3E%3Ccircle cx='36' cy='62' r='3.5' fill='%233E2817'/%3E%3Ccircle cx='55' cy='62' r='3.5' fill='%233E2817'/%3E%3Ccircle cx='78' cy='76' r='17' fill='%23F08A3C' stroke='%233E2817' stroke-width='4'/%3E%3Cpath d='M76 58 C82 48 92 48 94 50 C92 60 84 62 76 58 Z' fill='%237E9A5C' stroke='%233E2817' stroke-width='3'/%3E%3C/svg%3E">
 <title>荣格 MBTI 性格测试 · 辣橙兔版</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
@@ -32,20 +36,35 @@
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: linear-gradient(180deg, var(--goose-light) 0%, var(--cream) 28%, var(--cream) 100%);
     color: var(--choco-deep);
+    /* 100vh 在 iOS Safari 工具栏展开/收起时会失真，优先用动态视口单位 */
     min-height: 100vh;
+    min-height: 100dvh;
     display:flex;
     justify-content:center;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: contain;
   }
   #app{
     width:100%;
     max-width: 480px;
     min-height:100vh;
+    min-height:100dvh;
     position:relative;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    /* 上下兼容刘海/灵动岛与 Home 指示条 */
+    padding:
+      calc(12px + env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      calc(16px + env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
     display:flex;
     flex-direction:column;
   }
-  .screen{display:none; flex:1; flex-direction:column;}
+  /* 大屏（如 iPhone 17 Pro Max，440px 宽）适当加大左右留白 */
+  @media (min-width: 420px){
+    #app{ padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  }
+  .screen{display:none; flex:1; flex-direction:column; min-height:0;}
+  #screen-quiz{ justify-content:flex-start; }
   .screen.active{display:flex;}
 
   /* ---------- 顶部品牌 ---------- */
@@ -83,7 +102,7 @@
     align-items:center;
     justify-content:center;
   }
-  .intro-bunny-wrap{ width:150px; height:150px; margin: 4px auto 10px; flex-shrink:0; }
+  .intro-bunny-wrap{ width:clamp(130px, 36vw, 168px); height:clamp(130px, 36vw, 168px); margin: 4px auto 10px; flex-shrink:0; }
   h1.title{
     font-size: 22px; margin: 6px 0 4px; color: var(--choco-deep); font-weight:700;
   }
@@ -98,7 +117,7 @@
   }
   .meta-chip .icon-orange{ width:11px; height:11px; }
   .bunny-row{ display:flex; gap:10px; margin: 6px 0 20px; align-items:center; }
-  .bunny-row .mini{ width:46px; height:46px; }
+  .bunny-row .mini{ width:clamp(42px, 11vw, 54px); height:clamp(42px, 11vw, 54px); }
   .bunny-row .icon-orange{ width:16px; height:16px; opacity:.7; }
 
   .btn-primary{
@@ -123,9 +142,13 @@
   /* ---------- Quiz ---------- */
   .quiz-head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
   .back-btn{
-    width:34px;height:34px;border-radius:50%; background:var(--card); border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center; font-size:16px; color:var(--choco-mid); cursor:pointer; flex-shrink:0;
+    /* 44px 触控热区，视觉圆仍保持 36px 观感 */
+    width:44px;height:44px;border-radius:50%; background:var(--card); border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center; font-size:18px; color:var(--choco-mid);
+    cursor:pointer; flex-shrink:0; margin:-5px 0;
+    -webkit-user-select:none; user-select:none;
   }
+  .back-btn:active{ background:var(--cream-dark); }
   .progress-wrap{ flex:1; height:10px; background:var(--cream-dark); border-radius:999px; overflow:hidden; border:1px solid var(--line); }
   .progress-bar{ height:100%; width:0%; background: linear-gradient(90deg, var(--goose), var(--choco-mid)); border-radius:999px; transition: width .3s ease; }
   .progress-label{ font-size:12px; color:var(--choco-mid); white-space:nowrap; min-width:52px; text-align:right; }
@@ -134,23 +157,43 @@
     background: var(--card); border-radius: 24px; border:1px solid var(--line);
     padding: 26px 20px; box-shadow: 0 10px 24px rgba(107,66,38,0.08);
     flex:1; display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+    /* 内容整体略高于中线，多余空间按上 1 : 下 2 分配 */
+    justify-content:flex-start;
   }
+  .quiz-card > .q-index{ margin-top:0; }
+  .quiz-card::after{ content:''; flex:0 0 auto; }
+  /* 答题卡片的角落装饰橙子 */
+  .quiz-card .deco-tr{ position:absolute; top:14px; right:16px; width:26px; height:26px; opacity:.35; pointer-events:none; }
+  .quiz-card .deco-bl{ position:absolute; bottom:14px; left:16px; width:20px; height:20px; opacity:.28; pointer-events:none; }
+  .quiz-card .options{ position:relative; z-index:1; }
+  .quiz-card .q-companion{ position:relative; z-index:1; }
   .q-index{ font-size:12.5px; color: var(--goose); font-weight:700; letter-spacing:1px; margin-bottom:8px;}
   .q-text{ font-size:18px; line-height:1.6; color:var(--choco-deep); font-weight:600; margin-bottom:14px; }
 
-  /* 答题页陪伴兔 */
-  .q-companion{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:120px; }
-  .q-companion .cb{ width:96px; height:96px; opacity:.95; }
+  /* 答题页陪伴兔：大屏下限制拉伸高度，避免题干与选项间出现大片空白 */
+  .q-companion{
+    flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap: clamp(8px, 1.6vh, 16px); padding: clamp(16px, 4vh, 40px) 0; margin: 0 auto; width:100%;
+  }
+  /* 陪伴兔随可用高度放大，填充大屏空白 */
+  .q-companion .cb{
+    width:min(46vw, 34vh); height:min(46vw, 34vh);
+    max-width:190px; max-height:190px; opacity:.95;
+  }
   .q-companion .say{
     font-size:12.5px; color:var(--choco-mid); background:var(--goose-soft);
     border:1px solid var(--goose-light); padding:7px 14px; border-radius:999px; text-align:center;
   }
 
-  .options{ display:flex; flex-direction:column; gap:12px; }
+  .options{ display:flex; flex-direction:column; gap:12px; flex-shrink:0; }
   .option-btn{
     text-align:left; padding:16px 18px; border-radius:16px; border:1.5px solid var(--line);
     background: var(--cream); color:var(--choco-deep); font-size:15.5px; line-height:1.5;
     cursor:pointer; transition: all .12s ease; display:flex; align-items:center; gap:10px;
+    min-height:56px;
+    /* iOS 长按不再弹出选择/复制菜单 */
+    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
   }
   .option-btn .tag{
     flex-shrink:0; width:26px;height:26px;border-radius:8px; background:var(--goose-light);
@@ -175,7 +218,8 @@
     border-radius: 28px; border:1px solid var(--line); padding: 26px 20px 20px;
     text-align:center; box-shadow: 0 10px 26px rgba(107,66,38,0.10);
   }
-  .result-bunny-wrap{ width:170px; height:170px; margin: 0 auto 10px; }
+  .result-bunny-wrap{ width:clamp(150px, 42vw, 190px); height:clamp(150px, 42vw, 190px); margin: 0 auto 10px; }
+  .result-bunny-wrap svg{ width:100%; height:100%; }
   .result-code{ font-size:30px; font-weight:800; color:var(--choco-deep); letter-spacing:2px; }
   .result-nick{ font-size:16px; color:var(--choco-mid); font-weight:700; margin-top:2px;}
   .result-title-tag{
@@ -198,15 +242,27 @@
   .trait-chip{ background:var(--goose-soft); border:1px solid var(--goose-light); color:var(--choco); font-size:12px; padding:6px 12px; border-radius:999px;}
 
   .wardrobe{ margin-top:22px; }
-  .wardrobe-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:10px; margin-top:10px;}
+  .wardrobe-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:clamp(7px, 2vw, 12px); margin-top:10px;}
   .wardrobe-item{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 4px 6px; text-align:center; }
   .wardrobe-item.active{ border-color:var(--goose); background:var(--goose-soft); }
-  .wardrobe-item .mini2{ width:40px;height:40px; margin:0 auto;}
+  .wardrobe-item .mini2{ width:clamp(34px, 9.5vw, 46px); height:clamp(34px, 9.5vw, 46px); margin:0 auto;}
   .wardrobe-item .code2{ font-size:10px; color:var(--choco-mid); font-weight:700; margin-top:2px;}
 
   .result-actions{ margin-top:22px; display:flex; flex-direction:column; gap:10px; }
 
   footer.note{ text-align:center; font-size:11px; color:#B29A78; margin-top:16px; line-height:1.7;}
+
+  /* ---------- 横屏提示 ---------- */
+  .rotate-tip{
+    display:none; position:fixed; inset:0; z-index:9999;
+    background: linear-gradient(180deg, #FDE9B0 0%, #FBF3E4 45%, #FBF3E4 100%);
+    flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center;
+  }
+  .rotate-tip .rt-bunny{ width:88px; height:88px; }
+  .rotate-tip .rt-text{ font-size:14px; color:var(--choco-mid); line-height:1.7; }
+  @media (orientation: landscape) and (max-height: 500px){
+    .rotate-tip{ display:flex; }
+  }
 </style>
 </head>
 <body>
@@ -238,8 +294,10 @@
       <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
       <div class="progress-label" id="progress-label">1 / 93</div>
     </div>
-    <div class="quiz-card">
-      <div class="q-index" id="q-index">第 1 题</div>      <div class="q-text" id="q-text">加载中…</div>
+      <div class="quiz-card" id="quiz-card">
+        <div class="deco-tr" id="quiz-deco-tr"></div>
+        <div class="deco-bl" id="quiz-deco-bl"></div>
+        <div class="q-index" id="q-index">第 1 题</div>      <div class="q-text" id="q-text">加载中…</div>
       <div class="q-companion">
         <div class="cb" id="q-bunny"></div>
         <div class="say" id="q-say">按第一感觉选就好</div>
@@ -285,105 +343,111 @@
 
 </div>
 
+<!-- 横屏提示 -->
+<div class="rotate-tip" id="rotate-tip">
+  <div class="rt-bunny" id="rt-bunny"></div>
+  <div class="rt-text">请把手机竖过来使用<br>测试页面按竖屏设计</div>
+</div>
+
 <script>
 /* =========================================================
    1. 题库数据（荣格 MBTI 93 题标准版）
    每题：[题干, A选项, B选项]
    ========================================================= */
 const QUESTIONS = [
-["当你要外出一整天，你会","计划你要做什么和在什么时候做","说去就去"],
-["你认为自己是一个","较为随兴所至的人","较为有条理的人"],
-["假如你是一位老师，你会选教","以事实为主的课程","涉及理论的课程"],
-["你通常","与人容易混熟","比较沉静或矜持"],
-["一般来说，你和哪些人比较合得来？","富于想象力的人","现实的人"],
-["你是否经常让","你的情感支配你的理智","你的理智主宰你的情感"],
-["处理许多事情上，你会喜欢","凭兴所至行事","按照计划行事"],
-["你是否","容易让人了解","难于让人了解"],
-["按照程序表做事，你觉得","合你心意","令你感到束缚"],
-["当你有一份特别的任务，你会喜欢","开始前小心组织计划","边做边找须做什么"],
-["在大多数情况下，你会选择","顺其自然","按程序表做事"],
-["大多数人会说你是一个","重视自我隐私的人","非常坦率开放的人"],
-["你宁愿被人认为是一个","实事求是的人","机灵的人"],
-["在一大群人当中，通常是","你介绍大家认识","别人介绍你"],
-["你会跟哪些人做朋友？","常提出新主意的","脚踏实地的"],
-["你倾向","重视感情多于逻辑","重视逻辑多于感情"],
-["你比较喜欢","坐观事情发展才作计划","很早就作计划"],
-["你喜欢花很多的时间","一个人独处","和别人在一起"],
-["与很多人一起，会","令你活力倍增","常常令你心力憔悴"],
-["你比较喜欢","很早便把约会、社交聚集等事情安排妥当","无拘无束，看当时有什么好玩就做什么"],
-["计划一个旅程时，你较喜欢","大部分的时间都是跟当天的感觉行事","事先知道大部分的日子会做什么"],
-["在社交聚会中，你","有时感到郁闷","常常乐在其中"],
-["你通常","和别人容易混熟","趋向自处一隅"],
-["哪些人会更吸引你？","一个思想敏捷且非常聪颖的人","实事求是、具丰富常识的人"],
-["在日常工作中，你会","颇为喜欢处理迫使你分秒必争的突发状况","通常预先计划，以免要在压力下工作"],
-["你认为别人一般","要花很长时间才认识你","用很短的时间便认识你"],
-["以下哪个词更合你心意？","注重隐私","坦率开放"],
-["以下哪个词更合你心意？","预先安排的","无计划的"],
-["以下哪个词更合你心意？","抽象","具体"],
-["以下哪个词更合你心意？","温柔","坚定"],
-["以下哪个词更合你心意？","思考","感受"],
-["以下哪个词更合你心意？","事实","意念"],
-["以下哪个词更合你心意？","冲动","决定"],
-["以下哪个词更合你心意？","热衷","文静"],
-["以下哪个词更合你心意？","文静","外向"],
-["以下哪个词更合你心意？","有系统","随意"],
-["以下哪个词更合你心意？","理论","肯定"],
-["以下哪个词更合你心意？","敏感","公正"],
-["以下哪个词更合你心意？","令人信服","感人的"],
-["以下哪个词更合你心意？","声明","概念"],
-["以下哪个词更合你心意？","不受约束","预先安排"],
-["以下哪个词更合你心意？","矜持","健谈"],
-["以下哪个词更合你心意？","有条不紊","不拘小节"],
-["以下哪个词更合你心意？","意念","实况"],
-["以下哪个词更合你心意？","同情怜悯","远见"],
-["以下哪个词更合你心意？","利益","祝福"],
-["以下哪个词更合你心意？","务实的","理论的"],
-["以下哪个词更合你心意？","朋友不多","朋友众多"],
-["以下哪个词更合你心意？","有系统","即兴"],
-["以下哪个词更合你心意？","富想象的","以事论事"],
-["以下哪个词更合你心意？","亲切的","客观的"],
-["以下哪个词更合你心意？","客观的","热情的"],
-["以下哪个词更合你心意？","建造","发明"],
-["以下哪个词更合你心意？","文静","爱合群"],
-["以下哪个词更合你心意？","理论","事实"],
-["以下哪个词更合你心意？","富同情","合逻辑"],
-["以下哪个词更合你心意？","具分析力","多愁善感"],
-["以下哪个词更合你心意？","合情合理","令人着迷"],
-["当你要在一个星期内完成一个大项目，你在开始的时候会","把要做的不同工作依次列出","马上动工"],
-["在社交场合中，你经常会感到","与某些人很难打开话匣儿和保持对话","与多数人都能从容地长谈"],
-["要做许多人也做的事，你比较喜欢","按照一般认可的方法去做","构想一个自己的想法"],
-["你刚认识的朋友能否说出你的兴趣？","马上可以","要待他们真正了解你之后才可以"],
-["你通常较喜欢的科目是","讲授概念和原则的","讲授事实和数据的"],
-["哪个是较高的赞誉，或称许为？","一贯感性的人","一贯理性的人"],
-["你认为按照程序表做事","有时是需要的，但一般来说你不大喜欢这样做","大多数情况下是有帮助而且是你喜欢做的"],
-["和一群人在一起，你通常会选","跟你很熟悉的个别人谈话","参与大伙的谈话"],
-["在社交聚会上，你会","是说话很多的一个","让别人多说话"],
-["把周末期间要完成的事列成清单，这个主意","合你意","使你提不起劲"],
-["哪个是较高的赞誉，或称许为","能干的","富有同情心"],
-["你通常喜欢","事先安排你的社交约会","随兴之所至做事"],
-["总的说来，要做一个大型作业时，你会选","边做边想该做什么","首先把工作按步细分"],
-["你能否滔滔不绝地与人聊天","只限于跟你有共同兴趣的人","几乎跟任何人都可以"],
-["你会","跟随一些证明有效的方法","分析还有什么毛病，及针对尚未解决的难题"],
-["为乐趣而阅读时，你会","喜欢奇特或创新的表达方式","喜欢作者直话直说"],
-["你宁愿替哪一类上司（或者老师）工作？","天性淳良，但常常前后不一的","言词尖锐但永远合乎逻辑的"],
-["你做事多数是","按当天心情去做","照拟好的程序表去做"],
-["你是否","可以和任何人按需求从容地交谈","只是对某些人或在某种情况下才可以畅所欲言"],
-["要作决定时，你认为比较重要的是","据事实衡量","考虑他人的感受和意见"],
-["以下哪个词更合你心意？","想象的","真实的"],
-["以下哪个词更合你心意？","仁慈慷慨的","意志坚定的"],
-["以下哪个词更合你心意？","公正的","有关怀心"],
-["以下哪个词更合你心意？","制作","设计"],
-["以下哪个词更合你心意？","可能性","必然性"],
-["以下哪个词更合你心意？","温柔","力量"],
-["以下哪个词更合你心意？","实际","多愁善感"],
-["以下哪个词更合你心意？","制造","创造"],
-["以下哪个词更合你心意？","新颖的","已知的"],
-["以下哪个词更合你心意？","同情","分析"],
-["以下哪个词更合你心意？","坚持己见","温柔有爱心"],
-["以下哪个词更合你心意？","具体的","抽象的"],
-["以下哪个词更合你心意？","全心投入","有决心的"],
-["以下哪个词更合你心意？","能干","仁慈"],
-["以下哪个词更合你心意？","实际","创新"]
+["哪天想出去玩一整天，你会先","把去哪、几点、干啥都排明白","出门再说，走到哪算哪"],
+["你觉得自己是哪种人？","想到哪儿做到哪儿，比较随性","喜欢把事情安排得清清楚楚"],
+["假如你是老师，你更想教","贴近实际的课","偏理论的课"],
+["你通常","很容易跟人熟起来","比较安静，需要点时间才熟络"],
+["一般来说，你和哪种人比较合得来？","满脑子奇思妙想的人","踏实过日子的人"],
+["你是不是常常让","心情先于道理","道理先于心情"],
+["处理很多事情时，你更爱","跟着兴致走","照着计划来"],
+["你会不会","心思比较容易让人看明白","不太容易让人猜透"],
+["按日程表做事，对你来说","挺合心意的","像被框住了"],
+["交给你一个特别的任务，你更想","动手前先仔细规划好","边做边看要做什么"],
+["大多数情况下，你会选","顺其自然","照着日程表来"],
+["大多数人会觉得你","很保护自己的私人空间","特别坦诚，什么都愿意说"],
+["你更愿意别人说你是个","实事求是的人","机灵的人"],
+["在一大群人里，通常是","你主动介绍大家认识","别人来介绍你"],
+["你会和哪种人做朋友？","总冒出新点子的人","脚踏实地的人"],
+["你更倾向于","把感情看得比逻辑重","把逻辑看得比感情重"],
+["你更喜欢","先看看事情怎么发展，再做计划","很早就把计划做好"],
+["你愿意花很多时间","一个人待着","跟别人一起"],
+["和很多人待在一起，会","让你能量满满","常常让你累到没电"],
+["你更喜欢","早点把约会、聚会都安排妥当","不想被安排，当天看什么好玩就做什么"],
+["计划一次旅行时，你更喜欢","大部分时间跟着当天的感觉走","提前知道大部分日子要做什么"],
+["在社交聚会上，你","有时觉得有点无聊","常常玩得很开心"],
+["你通常","很容易和别人混熟","更愿意待在自己的小角落"],
+["哪种人更吸引你？","脑子转得飞快、特别聪明的人","实在、常识满满的人"],
+["日常工作中，你会","挺享受那种分秒必争、被时间追着跑的紧张感","习惯提前安排好，尽量不让自己被压力追着跑"],
+["刚认识的人，一般","要花挺久才能真正认识你","很快就能摸清你的兴趣"],
+["下面两个词，哪个更像你？","注重隐私","坦率开放"],
+["下面两个词，你更愿意选哪个？","预先安排好","没有计划"],
+["二选一，哪个词更接近你？","抽象","具体"],
+["凭直觉选，哪个词更戳你？","温柔","坚定"],
+["下面两个词，哪个更像你？","思考","感受"],
+["下面两个词，你更愿意选哪个？","事实","念头"],
+["二选一，哪个词更接近你？","冲动","果断"],
+["凭直觉选，哪个词更戳你？","热衷","文静"],
+["下面两个词，哪个更像你？","文静","爱热闹"],
+["下面两个词，你更愿意选哪个？","有条理","随意"],
+["二选一，哪个词更接近你？","理论","确定"],
+["凭直觉选，哪个词更戳你？","敏感","公正"],
+["下面两个词，哪个更像你？","让人信服","让人感动"],
+["下面两个词，你更愿意选哪个？","声明","概念"],
+["二选一，哪个词更接近你？","不受约束","提前安排"],
+["凭直觉选，哪个词更戳你？","慢热","健谈"],
+["下面两个词，哪个更像你？","做事有条理","不太讲究细节"],
+["下面两个词，你更愿意选哪个？","念头","实况"],
+["二选一，哪个词更接近你？","有同情心","看得远"],
+["凭直觉选，哪个词更戳你？","利益","祝福"],
+["下面两个词，哪个更像你？","务实","爱钻研理论"],
+["下面两个词，你更愿意选哪个？","朋友不多但很铁","朋友特别多"],
+["二选一，哪个词更接近你？","有条理","即兴发挥"],
+["凭直觉选，哪个词更戳你？","想象力丰富","就事论事"],
+["下面两个词，哪个更像你？","亲切","客观"],
+["下面两个词，你更愿意选哪个？","客观","热情"],
+["二选一，哪个词更接近你？","动手做出来","想出个新点子"],
+["凭直觉选，哪个词更戳你？","安静","爱热闹"],
+["下面两个词，哪个更像你？","理论","事实"],
+["下面两个词，你更愿意选哪个？","有同理心","讲逻辑"],
+["二选一，哪个词更接近你？","分析力强","多愁善感"],
+["凭直觉选，哪个词更戳你？","合情合理","很有魅力"],
+["要在一周内搞定一个大项目，刚开始你会","先把要做的事一条条列出来","先动起来再说"],
+["在社交场合，你常常觉得","和某些人真的很难聊起来","和大多数人都能聊得下去"],
+["做很多人都在做的事时，你更喜欢","按大家都认可的方式来","自己想一套新做法"],
+["刚认识你的朋友，能说出你喜欢什么吗？","基本马上就能","得真的熟了才知道"],
+["你更喜欢哪类课程？","讲概念和原理的","讲事实和数据的"],
+["被夸哪一种，你会更开心？","一直很感性的人","一直很理性的人"],
+["按日程表做事，你觉得","有时候确实需要，但一般不太喜欢","大多数时候很有用，而且你挺喜欢"],
+["和一群人在一起，你通常会","找熟悉的一两个人聊","加入大家的聊天"],
+["在社交聚会上，你更像","说话比较多的那个","让别人多说一点的那个"],
+["把周末要做的事列个清单，这主意对你来说","挺不错的","提不太起劲"],
+["被夸哪一种，你会更开心？","能力强","有同情心"],
+["你通常更喜欢","提前把社交约会安排好","想到什么就做什么"],
+["总的来说，做一个大作业时，你会","边做边想下一步做什么","先把活儿拆成一件件小事"],
+["你聊天能停不下来吗？","只在有共同兴趣的人面前","几乎跟谁都能聊"],
+["你更愿意","沿用那些证明好用的方法","看看哪里还有毛病、哪里还没解决"],
+["为了好玩而读书时，你会更喜欢","表达新鲜有趣的写法","作者有一说一的说法"],
+["你更想跟着哪种上司（或老师）？","人很和善，但常常前后不一","说话直接，但永远讲逻辑"],
+["你做事多数是","看当天心情","照着排好的计划"],
+["你会不会","跟谁都能从容聊上几句","只在特定的人或场合才聊得开"],
+["要做决定时，你觉得更重要的是","按事实来衡量","顾及别人的感受和意见"],
+["二选一，哪个词更接近你？","想象中的","真实发生的"],
+["凭直觉选，哪个词更戳你？","温柔又慷慨","立场坚定"],
+["下面两个词，哪个更像你？","公正","有爱心"],
+["下面两个词，你更愿意选哪个？","亲手做出来","先设计出来"],
+["二选一，哪个词更接近你？","可能性","必然性"],
+["凭直觉选，哪个词更戳你？","温柔","力量"],
+["下面两个词，哪个更像你？","实在","多愁善感"],
+["下面两个词，你更愿意选哪个？","制造","创造"],
+["二选一，哪个词更接近你？","新鲜的","已知的"],
+["凭直觉选，哪个词更戳你？","同情","分析"],
+["下面两个词，哪个更像你？","坚持自己","温柔有爱心"],
+["下面两个词，你更愿意选哪个？","具体的","抽象的"],
+["二选一，哪个词更接近你？","全心投入","目标坚定"],
+["凭直觉选，哪个词更戳你？","能力强","善良"],
+["下面两个词，哪个更像你？","务实","有创意"]
 ];
 
 /* 计分规则：题号从 1 开始 */
@@ -709,6 +773,10 @@ function renderQuestion(){
   const look = ORDER[i % ORDER.length];
   el("q-bunny").innerHTML = bunnySVG(TYPES[look].outfit, TYPES[look].ear, TYPES[look].accessory, "q" + i);
   el("q-say").textContent = SAYINGS[i % SAYINGS.length];
+  /* 答题卡角落装饰橙子 */
+  const dtr = el("quiz-deco-tr"), dbl = el("quiz-deco-bl");
+  if(dtr && !dtr.innerHTML) dtr.innerHTML = orangeSVG({ stroke:false, simple:true });
+  if(dbl && !dbl.innerHTML) dbl.innerHTML = orangeSVG({ stroke:false, simple:true });
   paintOranges(el("q-index"));
 
   const chosen = state.answers[i+1];
@@ -839,6 +907,10 @@ el("btn-restart").addEventListener("click", ()=>{
 
 /* 初始化 */
 initIntro();
+(function initRotateTip(){
+  const rt = document.getElementById('rt-bunny');
+  if(rt) rt.innerHTML = bunnySVG("#F7C948", "#FDE9B0", "daisy", "rotate");
+})();
 </script>
 </body>
 </html>
